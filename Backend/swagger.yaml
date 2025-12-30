@@ -1,0 +1,145 @@
+openapi: 3.0.0
+info:
+  title: Final Exams API
+  version: 1.0.0
+  description: API for managing school final oral exams, students, and teacher assignments.
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /login:
+    post:
+      summary: Login to receive JWT token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+
+  /exams:
+    get:
+      summary: Get all exams
+      responses:
+        200:
+          description: List of all exams
+    post:
+      security:
+        - bearerAuth: []
+      summary: Create a new exam record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Exam'
+      responses:
+        201:
+          description: Created
+
+  /exams/{id}:
+    put:
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Exam'
+      responses:
+        200:
+          description: Updated
+    delete:
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Deleted
+
+  /query/students/{grade}/{class}:
+    get:
+      summary: List student names in alphabetical order for a specific grade and class
+      parameters:
+        - name: grade
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: class
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: List of names
+
+  /query/stats/{grade}:
+    get:
+      summary: Number of students in each class for a specific grade
+      parameters:
+        - name: grade
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Stats by class
+
+  /query/teachers/{subject}:
+    get:
+      summary: Names of teachers examining a specific subject
+      parameters:
+        - name: subject
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: List of teacher names
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Exam:
+      type: object
+      properties:
+        id:
+          type: integer
+        committee:
+          type: string
+        subject:
+          type: string
+        candidateid:
+          type: integer
+        teacherid:
+          type: string

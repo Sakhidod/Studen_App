@@ -1,0 +1,8 @@
+1,12D,English Language,101,JD
+2,12D,Mathematics,102,MS
+3,12A,English Language,103,JD
+4,12D,History,101,AB
+5,12D,English Language,106,SH
+6,12C,Biology,107,MG
+7,12D,English Language,108,JD
+8,12D,Mathematics,110,MS
